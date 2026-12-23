@@ -148,6 +148,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </div>
 </section>
 
+<style>
+.bonus{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.bonus h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:24px}
+.bonus ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bonus a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600}
+.bonus a span{color:var(--soft);font-weight:400;font-size:15px}
+.bonus a:hover{filter:brightness(1.12)}
+</style>
+<section class="bonus" id="bonus">
+  <div class="wrap">
+    <h2>Bonus apps</h2>
+    <ul>
+      <li><a href="https://github.com/RWiwNwvQPSSHclWoCVXwueZzrrgskU/Mfinder">Mfinder <span>GitHub</span></a></li>
+      <li><a href="https://github.com/RWiwNwvQPSSHclWoCVXwueZzrrgskU/Nightwatch">Nightwatch <span>GitHub</span></a></li>
+      <li><a href="https://github.com/RWiwNwvQPSSHclWoCVXwueZzrrgskU/TickerBar">TickerBar <span>GitHub</span></a></li>
+    </ul>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span>Mizzle Audio and Mizzle Video began inside the Mizzle vault and are now apps of their own.</span>
@@ -207,7 +226,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         </div>`
     },
     {
-      id: 'copydone', name: 'Copy Done', version: '1.3', icon: 'copydone-icon.png', repo: 'CopyDone',
+      id: 'copydone', name: 'Copy Done', version: '1.3.3', icon: 'copydone-icon.png', repo: 'CopyDone',
       lead: 'A file copier that tells you clearly when a copy has finished, and checks that it worked. Finder never does.',
       features: [
         ['Checks every copy', 'by reading it back from the drive and comparing it with the original.'],
