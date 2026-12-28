@@ -40,6 +40,7 @@ nav a:hover{color:var(--ink)}
     <strong>Mac apps</strong>
     <nav>
       <a href="#audio">Mizzle Audio</a>
+      <a href="#iphone">For iPhone</a>
       <a href="#video">Mizzle Video</a>
       <a href="#vault">Mizzle Vault</a>
       <a href="#copydone">Copy Done</a>
@@ -73,7 +74,7 @@ nav a:hover{color:var(--ink)}
         <img src="images/minder-icon.png" alt="Minder's icon">
       </div>
       <h1>Five free apps for your Mac</h1>
-      <p>An encrypted vault for your private things, a music player and a video player for the files you already have, a file copier that checks every copy, and a file manager with a sidebar you can lock. No accounts, no cloud, no tracking. The code is open on GitHub.</p>
+      <p>An encrypted vault for your private things, a music player and a video player for the files you already have, a file copier that checks every copy, and a file manager with a sidebar you can lock. Mizzle Audio is on iPhone now too. No accounts, no cloud, no tracking. The code is open on GitHub.</p>
       <a class="btn main" href="#audio">See the apps</a>
     </div>
     <div class="stack">
@@ -142,7 +143,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="wrap">
     <h2>Installing</h2>
     <div class="steps">
-      <div><h3>Download</h3><p>Choose Download on any app above, then download the .zip file from its latest release on GitHub.</p></div>
+      <div><h3>Download</h3><p>Choose Download on any Mac app above, then download the .zip file from its latest release on GitHub.</p></div>
       <div><h3>Move to Applications</h3><p>Unzip the file and drag the app into your Applications folder.</p></div>
       <div><h3>Open it the first time</h3><p>The apps aren't notarized by Apple, so macOS stops them the first time. Try to open the app once, then go to System Settings, Privacy &amp; Security, and click Open Anyway. On macOS 14 or earlier, you can right-click the app and choose Open instead.</p></div>
     </div>
@@ -201,6 +202,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
         ['Lives in the menu bar', 'and keeps playing when its window is closed.']
       ],
       shots: [['audio-library.jpg', 'The album wall in the Library'], ['audio-player.jpg', 'The player with a Burning Man set playing'], ['audio-equalizer.jpg', 'The 24-band equalizer']]
+    },
+    {
+      id: 'iphone', name: 'Mizzle Audio for iPhone', sub: 'New', version: '0.1.5', icon: 'mizzle-icon.png', repo: 'MizzleAudio-iPhone',
+      get: 'Get the code', req: 'iOS 17 or later. You need a Mac with Xcode to install it. Free and open source.',
+      lead: 'Your own music files, played right where they are on your iPhone. Your whole collection goes where you go.',
+      features: [
+        ['Plays your files', 'MP3, M4A, FLAC, WAV, AIFF, AAC and ALAC, from any folder in the Files app. Nothing is moved or changed.'],
+        ['Handles big libraries', 'tested with over 48,000 songs, with an A to Z strip and search.'],
+        ['Shapes the sound', 'a 24-band equaliser with 17 presets, including Party, Techno and Dance.'],
+        ['No gaps', 'between songs on live albums and mixes, when the files match.'],
+        ['Six skins', 'including Cover, which takes its colours from the album that\u2019s playing.'],
+        ['Picks up where you left off', 'with playlists, favourites, play next and a sleep timer.'],
+        ['Works everywhere you listen', 'headphones, AirPlay speakers, the lock screen and your car\u2019s Bluetooth.']
+      ],
+      panel: `<div class="cipher names">
+          <h3>Putting it on your iPhone</h3>
+          <p>It isn\u2019t in the App Store, so you install it from your Mac. A free Apple Account is enough.</p>
+          <div><b>1. Get the code</b><span><em>Download the zip</em> Choose Source code (zip) on the release page, then unzip it.</span></div>
+          <div><b>2. Open it in Xcode</b><span><em>Choose your Team</em> It\u2019s under Signing &amp; Capabilities.</span></div>
+          <div><b>3. Connect your iPhone</b><span><em>Press Command-R</em> The app is installed and opens on your phone.</span></div>
+          <div><b>4. Choose your music</b><span><em>Pick a folder</em> Your albums appear while it reads their tags.</span></div>
+          <ul><li>With a free account it runs for 7 days. Press Command-R again to renew it. Your playlists stay.</li><li>It\u2019s an early version, so keep a backup of your music.</li></ul>
+        </div>`
     },
     {
       id: 'video', name: 'Mizzle Video', version: '1.5.1', icon: 'mizzle-icon.png', repo: 'MizzleVideo',
@@ -286,10 +310,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <p class="lead">${esc(a.lead)}</p>
           <ul class="feat">${a.features.map(([b, t]) => `<li><b>${esc(b)}</b>: ${esc(t)}</li>`).join('')}</ul>
           <div class="btns">
-            <a class="btn main" href="${gh}${a.repo}/releases/latest">Download</a>
+            <a class="btn main" href="${gh}${a.repo}/releases/latest">${a.get || 'Download'}</a>
             <a class="btn" href="${gh}${a.repo}">Code on GitHub</a>
           </div>
-          <p class="req">macOS 13 or later. Free and open source.</p>
+          <p class="req">${a.req || 'macOS 13 or later. Free and open source.'}</p>
         </div>
         ${a.panel || `<div class="shots">${a.shots.map(([f, alt]) => `<a href="images/${f}" title="${esc(alt)}"><img src="images/${f}" alt="${esc(alt)}"></a>`).join('')}</div>`}
       </div>
